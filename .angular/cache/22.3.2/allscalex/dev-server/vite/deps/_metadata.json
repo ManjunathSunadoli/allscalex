@@ -1,0 +1,82 @@
+{
+  "hash": "e5315216",
+  "configHash": "32f4322b",
+  "lockfileHash": "2b783de6",
+  "browserHash": "5e1c50fa",
+  "optimized": {
+    "@angular/common/http": {
+      "src": "../../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "21c95b99",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "92a82238",
+      "needsInterop": false
+    },
+    "@angular/core/rxjs-interop": {
+      "src": "../../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "file": "@angular_core_rxjs-interop.js",
+      "fileHash": "d5b9e5f7",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "0a8c0236",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "96804594",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "733fde35",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "_platform_location-chunk-CbyBPdZr": {
+      "file": "_platform_location-chunk-CbyBPdZr.js",
+      "isDynamicEntry": false
+    },
+    "_resource-chunk-oybzLGoU": {
+      "file": "_resource-chunk-oybzLGoU.js",
+      "isDynamicEntry": false
+    },
+    "common-nWSApLlF": {
+      "file": "common-nWSApLlF.js",
+      "isDynamicEntry": false
+    },
+    "core-D2H1WwW0": {
+      "file": "core-D2H1WwW0.js",
+      "isDynamicEntry": false
+    },
+    "createObject-BoroL0Mi": {
+      "file": "createObject-BoroL0Mi.js",
+      "isDynamicEntry": false
+    },
+    "http-pAy7lU2L": {
+      "file": "http-pAy7lU2L.js",
+      "isDynamicEntry": false
+    },
+    "innerFrom-Cc8lOrIn": {
+      "file": "innerFrom-Cc8lOrIn.js",
+      "isDynamicEntry": false
+    },
+    "platform-browser-BBCN5XPw": {
+      "file": "platform-browser-BBCN5XPw.js",
+      "isDynamicEntry": false
+    },
+    "takeUntil-DCdOahzm": {
+      "file": "takeUntil-DCdOahzm.js",
+      "isDynamicEntry": false
+    }
+  }
+}
