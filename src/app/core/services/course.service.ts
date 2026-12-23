@@ -99,67 +99,94 @@ const seed:Course[]=[
   ],
   "modules": [
     {
-      "title": "Linux and shell scripting",
+      "title": "DevOps introduction and AWS",
       "topics": [
-        "A service runs as a process with a user, working directory and listening port. File permissions control which files that user can read or change.",
-        "Lab — In a folder containing only a sample index.html run python3 -m http.server 8000 --bind 127.0.0.1. In another terminal run curl -fsS http://127.0.0.1:8000/ and then echo $?.",
-        "Checkpoint — Wrap the check in a Bash script. Show a zero exit status while the server runs and a nonzero status after you stop it."
+        "1 · Introduction to DevOps",
+        "2 · AWS account setup, EC2 fundamentals and launching a Windows instance",
+        "3–4 · Linux and Windows web servers with load balancing",
+        "5 · EC2 review and introductions",
+        "6–7 · Auto Scaling, parts 1 and 2",
+        "8 · Study and preparation strategies"
       ]
     },
     {
-      "title": "Git and pull requests",
+      "title": "Linux and Git",
       "topics": [
-        "A commit records a snapshot. A branch lets you make related changes together. A pull request gives reviewers a place to examine the difference and discuss risk.",
-        "Lab — Create a branch with git switch -c catalogue-title. Update the heading, inspect git diff, stage the file and commit. Push the branch to GitHub and open a pull request.",
-        "Checkpoint — Link the review to the commit. Explain how git revert can undo a merged change while retaining history."
+        "9–18 · Linux",
+        "19–28 · Git"
       ]
     },
     {
-      "title": "Continuous integration",
+      "title": "Docker, networking and Ansible",
       "topics": [
-        "A CI job checks every proposed change in a clean environment. A failing command must stop the job before it publishes a release.",
-        "Lab — Use GitHub Actions or Jenkins to check out the repository and run grep -q 'AllscaleX' index.html on each proposed change. Remove the word once, then restore it.",
-        "Checkpoint — Save both runs and identify the exact command that stopped the first build."
+        "29–35 · Docker",
+        "36–37 · Networking",
+        "38–39 · Docker continued",
+        "40–48 · Ansible"
       ]
     },
     {
-      "title": "Docker images and containers",
+      "title": "Jenkins, Maven and code quality",
       "topics": [
-        "An image packages files and runtime dependencies. A container runs an instance of that image. Port mapping connects a host port to a port inside the container.",
-        "Lab — Use FROM nginx:alpine and COPY index.html /usr/share/nginx/html/ on separate Dockerfile lines. Run docker build -t catalogue:v1 . then docker run --rm -p 127.0.0.1:8080:80 catalogue:v1.",
-        "Checkpoint — Open http://127.0.0.1:8080 and verify the heading. Stop the container and recreate it from the same image."
+        "49–55 · Jenkins",
+        "56 · Maven",
+        "57 · Jenkins continued",
+        "58–59 · SonarQube",
+        "60 · JFrog Artifactory"
       ]
     },
     {
-      "title": "Kubernetes rollouts",
+      "title": "Kubernetes and infrastructure automation",
       "topics": [
-        "A Deployment maintains the desired number of pods. A Service gives clients a stable destination as pods change. Readiness probes control which pods receive traffic.",
-        "Lab — Load the catalogue image into a local cluster. Deploy two replicas with an HTTP readiness probe on port 80. Expose them through a ClusterIP Service and test with port forwarding.",
-        "Checkpoint — Delete one lab pod. Use kubectl get pods -w to observe its replacement and verify the page again."
+        "61–72 · Kubernetes",
+        "73–74 · Amazon CloudWatch, SNS and AWS billing",
+        "75 · AWS Identity and Access Management (IAM)",
+        "76–86 · Terraform",
+        "87 · Helm",
+        "88–89 · Prometheus and Grafana"
       ]
     },
     {
-      "title": "Terraform and Ansible",
+      "title": "AWS networking, storage and services",
       "topics": [
-        "Terraform compares declared infrastructure with state and provider data. Ansible applies configuration tasks to selected hosts. Keep credentials and state out of Git.",
-        "Lab — In a disposable lab, use Terraform to create a local directory-backed test file with the local provider. Use an Ansible playbook on localhost to copy it to a separate staging folder.",
-        "Checkpoint — Run terraform plan again and repeat the playbook. Explain why the second run should show no changes. Clean up both files."
+        "90–92 · Amazon VPC",
+        "93 · Amazon S3",
+        "94 · Route 53",
+        "95 · AWS Snow Family and Lambda",
+        "96 · CloudFront",
+        "97 · CloudFormation, CloudTrail and Elastic Beanstalk",
+        "98 · Amazon SES, Trusted Advisor and Elastic Transcoder"
       ]
     },
     {
-      "title": "Monitoring and logs",
+      "title": "Scripting, Azure and GitOps",
       "topics": [
-        "Metrics show when error rates rise. Logs help explain individual requests. A dashboard is useful when a team can connect a visible change to an action.",
-        "Lab — Collect HTTP probe results with Prometheus and a blackbox exporter. Plot probe_success in Grafana. Request a missing page and find the matching 404 in Nginx logs or an ELK dashboard.",
-        "Checkpoint — Show the time, path and status of the failed request. Explain why a check on the home page could still pass."
+        "99–104 · Python",
+        "105–107 · Shell scripting",
+        "108–114 · Microsoft Azure",
+        "115 · GitLab",
+        "116–117 · GitHub Actions",
+        "118 · GitOps with Argo CD",
+        "119 · Azure, Git, Docker and recovering access after losing a PEM key"
       ]
     },
     {
-      "title": "Release and rollback",
+      "title": "Certification, interviews and AI",
       "topics": [
-        "Continuous delivery keeps a tested build ready to release. A reliable rollout records the image version and gives operators a way to restore the last healthy build.",
-        "Lab — Build a second catalogue image tagged with its Git commit. Roll it out locally and check the heading. In the lab, set a wrong readiness path, inspect the rollout and run kubectl rollout undo deployment/catalogue.",
-        "Checkpoint — Present the pipeline, deployment manifest, dashboard and recovery timeline. Verify the restored heading and explain what a user experienced."
+        "120 · Certification preparation",
+        "121–122 · Mock interviews, parts 1 and 2",
+        "123 · AI for DevOps"
+      ]
+    },
+    {
+      "title": "Six DevOps projects",
+      "topics": [
+        "124–127 · DevOps Project 1",
+        "128–129 · DevOps Project 2",
+        "130–131 · DevOps Project 3",
+        "132–133 · DevOps Project 4",
+        "134–138 · DevOps Project 5",
+        "139–145 · DevOps Project 6"
       ]
     }
   ],
