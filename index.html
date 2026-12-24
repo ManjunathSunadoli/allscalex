@@ -8,16 +8,13 @@ app-home .ax-feature{display:block;max-width:1130px;width:calc(100% - 48px);marg
 .ax-feature:focus-visible,.ax-feature:hover{outline:3px solid #16bce9;outline-offset:4px}
 @media(max-width:600px){app-home .ax-feature{width:calc(100% - 28px);border-radius:12px}.ax-feature span{padding:5px 14px 14px;font-size:14px}app-root .brand .brand-mark{width:40px;height:40px}}
 </style><style>
-app-home .hero .ax-feature { position: relative; z-index: 1; place-self: start end; width: calc(100% - 24px); max-width: 540px; margin: 0; border: 1px solid #57e4ff55; }
-app-home .hero .ax-feature span { padding: 0 4% 4%; font-size: 15px; }
-@media (max-width: 850px) {
-  app-home .hero .ax-feature { width: 100%; justify-self: center; margin-top: 32px; }
-}
+app-home .hero .ax-feature { position:absolute; top:14px; right:max(24px, calc((100% - 1130px)/2)); width:clamp(220px,21vw,260px); margin:0; z-index:2; border-radius:10px; border:1px solid #57e4ff55; }
+@media(max-width:850px){ app-home .hero .ax-feature { width:180px; right:20px; } app-home .hero { padding-top:106px; } }
 </style></head><body><app-root></app-root><script type="importmap">{"imports":{"./chunk-CqHDpCH2.js":"./chunk-CqHDpCH2-syllabus145.js","./chunk-CPRiTmDs.js":"./chunk-CPRiTmDs-syllabus145.js"}}</script><script src="main-RRWYJKSH.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script><script>
 const outlet=document.querySelector("app-root");
 function addFeature(){
  const art=outlet.querySelector("app-home .hero-art");
- if(art && !outlet.querySelector(".ax-feature")) art.outerHTML='<a class="ax-feature" href="courses/devops-engineering"><img src="AllScaleX-Banner.webp" width="1983" height="793" alt="AllScaleX.Tech — Build skills. Build projects. Build your DevOps career."><span>Explore DevOps Engineering <b aria-hidden="true">↗</b></span></a>';
+ if(art && !outlet.querySelector(".ax-feature")) art.insertAdjacentHTML('beforebegin','<a class="ax-feature" aria-label="Explore DevOps Engineering" href="courses/devops-engineering"><img src="AllScaleX-Banner.webp" width="1983" height="793" alt="AllScaleX.Tech — Build skills. Build projects. Build your DevOps career."></a>');
 }
 new MutationObserver(addFeature).observe(outlet,{childList:true,subtree:true});
 addFeature();
