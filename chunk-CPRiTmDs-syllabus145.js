@@ -13,3 +13,24 @@ function showRoadmap(){
 }
 new MutationObserver(showRoadmap).observe(document.querySelector('app-root'),{childList:true,subtree:true,characterData:true});
 showRoadmap();
+
+function showDevOpsSchedule(){
+ const heading=document.querySelector('.detail-hero h1');
+ if(!heading)return;
+ const current=heading.parentElement.querySelector('.ax-batch');
+ if(!location.pathname.replace(/\/$/,'').endsWith('/courses/devops-engineering')){current?.remove();return}
+ if(!current)heading.insertAdjacentHTML('afterend',`<section class="ax-batch" aria-label="DevOps class schedule">
+<div class="ax-start">New batch starts <time datetime="2027-01-02">2 January 2027</time></div>
+<h2>Morning or evening? You choose.</h2>
+<table aria-label="Class times in Indian Standard Time"><thead><tr><th>Live classes · IST</th><th>Morning</th><th>Evening</th></tr></thead><tbody>
+<tr><th scope="row">Mon–Fri</th><td>6:00–7:30 AM</td><td>7:00–8:30 PM</td></tr>
+<tr><th scope="row">Sunday</th><td>10:00 AM–12 noon</td><td>7:00–9:00 PM</td></tr>
+</tbody></table>
+<div>Both sessions cover the same topics each day. Join whichever suits you. <strong>Missed a class?</strong> Catch up with the recording.</div>
+</section>`);
+}
+const scheduleStyle=document.createElement('style');
+scheduleStyle.textContent=`.ax-batch{max-width:790px;background:linear-gradient(115deg,#102943,#201943);border:1px solid #405580;border-radius:16px;padding:20px 24px;margin:22px 0;font:14px/1.5 "DM Sans",sans-serif;color:#dae5ff}.ax-batch .ax-start{color:#61efee;font-weight:700}.ax-batch time{display:inline-block;margin-left:5px;background:#7ff8e6;color:#082337;border-radius:6px;padding:3px 9px}.ax-batch h2{margin:10px 0 4px;font:800 clamp(20px,3vw,26px)/1.2 Manrope,sans-serif;color:white}.ax-batch table{width:100%;border-collapse:collapse;text-align:left;margin:8px 0 14px;color:white;font-size:15px}.ax-batch th,.ax-batch td{padding:8px 4px;border-bottom:1px solid #ffffff26}.ax-batch thead{color:#bfb6ff;font-size:13px}.ax-batch strong{color:#7ff8e6}@media(max-width:580px){.ax-batch{padding:15px 12px;font-size:13px}.ax-batch table,.ax-batch thead{font-size:12px}.ax-batch th,.ax-batch td{padding:7px 2px}.ax-batch table{table-layout:fixed}.ax-batch th:first-child{width:26%}}`;
+document.head.append(scheduleStyle);
+new MutationObserver(showDevOpsSchedule).observe(document.querySelector('app-root'),{childList:true,subtree:true,characterData:true});
+showDevOpsSchedule();
