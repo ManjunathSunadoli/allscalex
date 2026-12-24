@@ -8,25 +8,34 @@ app-home .ax-feature{display:block;max-width:1130px;width:calc(100% - 48px);marg
 .ax-feature:focus-visible,.ax-feature:hover{outline:3px solid #16bce9;outline-offset:4px}
 @media(max-width:600px){app-home .ax-feature{width:calc(100% - 28px);border-radius:12px}.ax-feature span{padding:5px 14px 14px;font-size:14px}app-root .brand .brand-mark{width:40px;height:40px}}
 </style><style>
-.ax-track{position:absolute;top:0;left:50%;right:0;--end:0px;height:136px;z-index:2;--w:250px;pointer-events:none}
+.ax-track{position:absolute;top:0;left:50%;right:0;--travel:calc(100% - 50vw);height:136px;z-index:2;--w:250px;pointer-events:none}
 .ax-slide{position:absolute;left:calc(100% - var(--w));width:var(--w);display:grid;justify-items:center;align-content:center;gap:5px;min-height:128px;padding:5px 6px 9px;border:1px solid #39dbff66;border-radius:14px;background:linear-gradient(145deg,#02071a 40%,#202047);box-shadow:0 6px 20px #03072055;text-align:center;text-decoration:none;color:white;visibility:hidden;pointer-events:auto;animation:axSoon 40s linear infinite}
 .ax-slide img{width:165px;height:auto;display:block}
 .ax-slide strong{font:800 17px/1.15 Manrope,sans-serif;letter-spacing:-.35px;color:#72edff;text-wrap:balance}
 .ax-slide span{font:700 12px/1.2 Manrope,sans-serif;background:#69edff;color:#071331;border-radius:20px;padding:5px 13px}
 .ax-slide small,.ax-slide b{font:800 11px Manrope,sans-serif;letter-spacing:1.5px;color:#c2b6ff}.ax-slide b{color:#ffda88}
 a.ax-slide{animation:axLead 10s linear -1s infinite;z-index:1}
-@media(hover:hover) and (pointer:fine){.ax-track:has(a:hover) .ax-slide{animation-play-state:paused}}
-.ax-track:has(a:focus-visible) .ax-slide{animation-play-state:paused}
+@media(min-width:851px) and (hover:hover) and (pointer:fine){.ax-track:has(a:hover) .ax-slide{animation-play-state:paused}}
+@media(min-width:851px){.ax-track:has(a:focus-visible) .ax-slide{animation-play-state:paused}}
 a.ax-slide:focus-visible{outline:2px solid cyan;opacity:1!important}
-@keyframes axLead{0%{visibility:visible;opacity:0;left:calc(100% - var(--w))}10%{opacity:1;left:calc(100% - var(--w))}60%{opacity:1}70%{visibility:visible;opacity:0;left:var(--end)}70.01%,100%{visibility:hidden;opacity:0;left:var(--end)}}
-@keyframes axSoon{0%{visibility:visible;opacity:0;left:calc(100% - var(--w))}2.5%{opacity:1;left:calc(100% - var(--w))}10%{opacity:1}12.5%{visibility:visible;opacity:0;left:var(--end)}12.51%,100%{visibility:hidden;opacity:0;left:var(--end)}}
-@media(max-width:850px){app-home .hero:has(.ax-track){padding-top:164px}.ax-track{--w:min(230px,48vw);--end:calc(var(--w) / -2)}.ax-slide strong{font-size:15px}.ax-slide img{max-width:100%}.ax-slide span{font-size:11px;padding:5px 6px}}
-@media(prefers-reduced-motion:reduce){.ax-track .ax-slide{animation:none}.ax-track a.ax-slide{visibility:visible}}
+@keyframes axLead{0%{visibility:visible;opacity:0;transform:translate3d(0,0,0)}10%{opacity:1;transform:translate3d(0,0,0)}60%{opacity:1}70%{visibility:visible;opacity:0;transform:translate3d(var(--travel),0,0)}70.01%,100%{visibility:hidden;opacity:0;transform:translate3d(var(--travel),0,0)}}
+@keyframes axSoon{0%{visibility:visible;opacity:0;transform:translate3d(0,0,0)}2.5%{opacity:1;transform:translate3d(0,0,0)}10%{opacity:1}12.5%{visibility:visible;opacity:0;transform:translate3d(var(--travel),0,0)}12.51%,100%{visibility:hidden;opacity:0;transform:translate3d(var(--travel),0,0)}}
+@media(max-width:850px){app-home .hero:has(.ax-track){padding-top:164px}.ax-track{--w:min(230px,48vw);--travel:calc(50% - 50vw)}.ax-slide strong{font-size:15px}.ax-slide img{max-width:100%}.ax-slide span{font-size:11px;padding:5px 6px}}
+.ax-play{display:none}
+@media(max-width:850px){.ax-track .ax-slide{will-change:transform,opacity;animation-play-state:running!important}.ax-track{left:0}.ax-slide{right:0;left:auto}}
+@media(prefers-reduced-motion:reduce){
+.ax-play{display:flex;align-items:center;gap:5px;position:absolute;right:8px;top:148px;pointer-events:auto;color:white;font-size:12px;cursor:pointer}
+.ax-track:not(:has(input:checked)) .ax-slide{animation:none}
+.ax-track:not(:has(input:checked)) a.ax-slide{visibility:visible}
+.ax-track .ax-slide{animation-iteration-count:infinite!important;animation-duration:40s!important}
+.ax-track a.ax-slide{animation-duration:10s!important}
+.hero:has(.ax-play){padding-top:190px}
+}
 </style></head><body><app-root></app-root><script type="importmap">{"imports":{"./chunk-CqHDpCH2.js":"./chunk-CqHDpCH2-syllabus145.js","./chunk-CPRiTmDs.js":"./chunk-CPRiTmDs-syllabus145.js?batch=20270102"}}</script><script src="main-RRWYJKSH.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script><script>
 const outlet=document.querySelector("app-root");
 function addFeature(){
  const art=outlet.querySelector("app-home .hero-art");
- if(art && !outlet.querySelector(".ax-track")) art.insertAdjacentHTML('beforebegin','<div class="ax-track" role="group" aria-label="Course announcements"><a class="ax-slide" href="courses/devops-engineering"><img src="AllScaleX-Banner.webp" alt=""><strong>DevOps Engineering</strong><span>Click here to see details ↗</span></a><div class="ax-slide" style="animation-delay:5s"><small>AllScaleX</small><strong>Modern Angular Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:15s"><small>AllScaleX</small><strong>Java Full Stack Engineering</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:25s"><small>AllScaleX</small><strong>React Application Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:35s"><small>AllScaleX</small><strong>Applied AI Foundations</strong><b>Coming soon</b></div></div>');
+ if(art && !outlet.querySelector(".ax-track")) art.insertAdjacentHTML('beforebegin','<div class="ax-track" role="group" aria-label="Course announcements"><label class="ax-play"><input type="checkbox"> Play slides</label><a class="ax-slide" href="courses/devops-engineering"><img src="AllScaleX-Banner.webp" alt=""><strong>DevOps Engineering</strong><span>Click here to see details ↗</span></a><div class="ax-slide" style="animation-delay:5s"><small>AllScaleX</small><strong>Modern Angular Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:15s"><small>AllScaleX</small><strong>Java Full Stack Engineering</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:25s"><small>AllScaleX</small><strong>React Application Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:35s"><small>AllScaleX</small><strong>Applied AI Foundations</strong><b>Coming soon</b></div></div>');
 }
 new MutationObserver(addFeature).observe(outlet,{childList:true,subtree:true});
 addFeature();
