@@ -16,28 +16,25 @@ app-home .ax-feature{display:block;max-width:1130px;width:calc(100% - 48px);marg
 .ax-slide span{font:700 12px/1.2 Manrope,sans-serif;background:#69edff;color:#071331;border-radius:20px;padding:5px 13px}
 .ax-slide small,.ax-slide b{font:800 11px Manrope,sans-serif;letter-spacing:1.5px;color:#c2b6ff}.ax-slide b{color:#ffda88}
 a.ax-slide{animation:axLead 10s linear -1s infinite;z-index:1}
-@media(min-width:851px) and (hover:hover) and (pointer:fine){.ax-track:has(a:hover) .ax-slide{animation-play-state:paused}}
+@media(min-width:851px) and (hover:hover) and (prefers-reduced-motion:no-preference) and (pointer:fine){.ax-track:has(a:hover) .ax-slide{animation-play-state:paused}}
 @media(min-width:851px){.ax-track:has(a:focus-visible) .ax-slide{animation-play-state:paused}}
 a.ax-slide:focus-visible{outline:2px solid cyan;opacity:1!important}
 @keyframes axLead{0%{visibility:visible;opacity:0;transform:translate3d(0,0,0)}10%{opacity:1;transform:translate3d(0,0,0)}60%{opacity:1;transform:translate3d(calc(var(--travel) * .86),0,0)}70%{visibility:visible;opacity:0;transform:translate3d(var(--travel),0,0)}70.01%,100%{visibility:hidden;opacity:0;transform:translate3d(var(--travel),0,0)}}
 @keyframes axSoon{0%{visibility:visible;opacity:0;transform:translate3d(0,0,0)}2.5%{opacity:1;transform:translate3d(0,0,0)}10%{opacity:1;transform:translate3d(calc(var(--travel) * .86),0,0)}12.5%{visibility:visible;opacity:0;transform:translate3d(var(--travel),0,0)}12.51%,100%{visibility:hidden;opacity:0;transform:translate3d(var(--travel),0,0)}}
 @media(max-width:850px){app-home .hero:has(.ax-track){padding-top:182px}.ax-track{--w:min(230px,44vw)}.ax-slide strong{font-size:15px}.ax-slide img{max-width:100%}.ax-slide span{font-size:11px;padding:5px 6px}}
 @media(min-width:851px) and (max-width:1050px){.ax-track{--w:210px}.ax-slide img{width:140px}.ax-slide strong{font-size:15px}}
-.ax-play{display:none}
+
 @media(max-width:850px){.ax-track .ax-slide{will-change:transform,opacity;animation-play-state:running!important}.ax-track{left:0;top:8px}.ax-slide{left:0;right:auto;grid-template-columns:minmax(0,1fr)}.ax-slide img{width:min(100%,150px)}.ax-slide strong{font-size:clamp(13px,3.6vw,15px)}}
 @media(prefers-reduced-motion:reduce){
-.ax-play{display:flex;align-items:center;gap:5px;position:absolute;right:8px;top:173px;pointer-events:auto;color:white;font-size:12px;cursor:pointer}
-.ax-track:not(:has(input:checked)) .ax-slide{animation:none}
-.ax-track:not(:has(input:checked)) a.ax-slide{visibility:visible}
 .ax-track .ax-slide{animation-iteration-count:infinite!important;animation-duration:40s!important}
 .ax-track a.ax-slide{animation-duration:10s!important}
-@media(max-width:850px){.hero:has(.ax-track .ax-play){padding-top:216px}}
+
 }
 </style></head><body><app-root></app-root><script type="importmap">{"imports":{"./chunk-CqHDpCH2.js":"./chunk-CqHDpCH2-syllabus145.js","./chunk-CPRiTmDs.js":"./chunk-CPRiTmDs-syllabus145.js?batch=20270102"}}</script><script src="main-RRWYJKSH.js" type="module"></script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script><script>
 const outlet=document.querySelector("app-root");
 function addFeature(){
  const art=outlet.querySelector("app-home .hero-art");
- if(art && !outlet.querySelector(".ax-track")) art.insertAdjacentHTML('beforebegin','<div class="ax-track" role="group" aria-label="Course announcements"><label class="ax-play"><input type="checkbox"> Play slides</label><a class="ax-slide" href="courses/devops-engineering"><img src="AllScaleX-Banner.webp" alt=""><strong>DevOps Engineering</strong><span>Click here to see details ↗</span></a><div class="ax-slide" style="animation-delay:5s"><small>AllScaleX</small><strong>Modern Angular Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:15s"><small>AllScaleX</small><strong>Java Full Stack Engineering</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:25s"><small>AllScaleX</small><strong>React Application Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:35s"><small>AllScaleX</small><strong>Applied AI Foundations</strong><b>Coming soon</b></div></div>');
+ if(art && !outlet.querySelector(".ax-track")) art.insertAdjacentHTML('beforebegin','<div class="ax-track" role="group" aria-label="Course announcements"><a class="ax-slide" href="courses/devops-engineering"><img src="AllScaleX-Banner.webp" alt=""><strong>DevOps Engineering</strong><span>Click here to see details ↗</span></a><div class="ax-slide" style="animation-delay:5s"><small>AllScaleX</small><strong>Modern Angular Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:15s"><small>AllScaleX</small><strong>Java Full Stack Engineering</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:25s"><small>AllScaleX</small><strong>React Application Development</strong><b>Coming soon</b></div><div class="ax-slide" style="animation-delay:35s"><small>AllScaleX</small><strong>Applied AI Foundations</strong><b>Coming soon</b></div></div>');
 }
 new MutationObserver(addFeature).observe(outlet,{childList:true,subtree:true});
 addFeature();
