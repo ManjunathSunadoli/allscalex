@@ -38,4 +38,45 @@ function addFeature(){
 }
 new MutationObserver(addFeature).observe(outlet,{childList:true,subtree:true});
 addFeature();
+</script><script>
+// Keep the published Pages bundle in sync with the About and Contact source edits.
+(function(){
+  const root=document.querySelector('app-root');
+  function refresh(){
+    const page=root.querySelector('app-simple-page');
+    if(page && location.pathname.replace(/\/$/,'').endsWith('/about') && page.querySelector('.page-hero') && !page.dataset.about){
+      const scope=page.querySelector('.page-hero').getAttributeNames().find(k=>k.startsWith('_ngcontent-'));
+      page.dataset.about='true';
+      page.innerHTML="\n<section class=\"page-hero\"><span class=\"kicker\">ABOUT ALLSCALEX</span>\n<h1 lang=\"kn\" style=\"letter-spacing:normal;line-height:1.55\">ಕನ್ನಡದಲ್ಲಿ ಕಲಿಯೋಣ.<br>ಐಟಿ ವೃತ್ತಿಗೆ ಸಿದ್ಧರಾಗೋಣ.</h1>\n<p>AllscaleX helps Kannada speakers build practical skills for IT careers. Learn concepts in Kannada and practise the English technical terms you’ll see in documentation and interviews.</p>\n<a href=\"courses\" class=\"btn\">Explore courses →</a></section>\n<section class=\"page-body\"><h2>Why we teach in Kannada</h2>\n<p>Learning a new tool is hard enough when you’re also translating every sentence in your head. Here you can ask questions in Kannada, work through an example and learn how to explain what you did.</p>\n<p>Whether you’re a student, a recent graduate or changing careers, our goal is to help you build a project you can demonstrate in an interview.</p>\n<h2>What a practical lesson looks like</h2>\n<p>Your application runs on your laptop but fails on a teammate’s computer. What changed? In a DevOps lab, you can compare the two environments, package the application with Docker and run it on both machines. Then you explain why the fix worked.</p>\n<div class=\"placeholder\" lang=\"kn\"><b>ನಮ್ಮ ಉದ್ದೇಶ</b><p style=\"color:#38345c\">ಭಾಷೆ ಯಾರ ಕನಸಿಗೂ ಅಡ್ಡಿಯಾಗಬಾರದು. ಪ್ರತಿಯೊಬ್ಬ ಕನ್ನಡಿಗರೂ ತಂತ್ರಜ್ಞಾನವನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು, ಸ್ವತಃ ಪ್ರಯೋಗ ಮಾಡಿ, ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಐಟಿ ಉದ್ಯೋಗಕ್ಕೆ ಸಿದ್ಧರಾಗಲು ನೆರವಾಗುವುದೇ ನಮ್ಮ ಉದ್ದೇಶ.</p></div>\n<a href=\"courses/devops-engineering\">View the DevOps syllabus →</a><p>Unsure where to start? <a href=\"contact\">Tell us what you want to learn.</a></p></section>\n";
+      if(scope) page.querySelectorAll('*').forEach(el=>el.setAttribute(scope,''));
+    }
+    const form=root.querySelector('app-contact form');
+    if(!form || form.dataset.emailReady) return;
+    form.dataset.emailReady='true';
+    const email='santhuhiremath2906@gmail.com';
+    const intro=root.querySelector('app-contact .contact-info p');
+    if(intro){
+      const link=document.createElement('a');
+      link.href='mailto:'+email; link.textContent=email; link.style.overflowWrap='anywhere';
+      intro.replaceChildren('Ask in Kannada or English. You can also email ',link);
+    }
+    const field=k=>form.querySelector('[formcontrolname="'+k+'"]');
+    const course=field('course');
+    if(course && !Array.from(course.options).some(o=>o.text==='DevOps Engineering')) course.add(new Option('DevOps Engineering','DevOps Engineering'),1);
+    const button=form.querySelector('button[type=submit]');
+    button.textContent='Open email draft →';
+    const hint=document.createElement('p'); hint.setAttribute('role','status');
+    hint.textContent='Review the enquiry in your email app and press Send.';
+    form.append(hint);
+    form.addEventListener('submit',function(event){
+      if(!form.classList.contains('ng-valid')) return;
+      event.preventDefault();event.stopImmediatePropagation();
+      const value=k=>field(k)?.value || '';
+      const body=['Hello AllscaleX,','','Name: '+value('name'),'Email: '+value('email'),'Phone: '+value('phone'),'Course: '+value('course'),'Training mode: '+value('mode'),'',value('message'),'','I agree to be contacted about my enquiry.'].join('\r\n');
+      hint.textContent='Press Send in your email app. If no draft opens, email '+email+' directly.';
+      location.href='mailto:'+email+'?subject=AllscaleX%20course%20enquiry&body='+encodeURIComponent(body);
+    },true);
+  }
+  new MutationObserver(refresh).observe(root,{childList:true,subtree:true});refresh();
+})();
 </script></body></html>
